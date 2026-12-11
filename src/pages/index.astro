@@ -5,8 +5,9 @@ import ProjectCard from '../components/ProjectCard.astro';
 import SeriesBox from '../components/SeriesBox.astro';
 import { getPosts } from '../lib/posts';
 import { projects, now } from '../data/site';
+import { showWriting } from '../features';
 
-const latest = (await getPosts()).slice(0, 4);
+const latest = showWriting ? (await getPosts()).slice(0, 4) : [];
 ---
 
 <Base>
@@ -15,11 +16,11 @@ const latest = (await getPosts()).slice(0, 4);
     <h1>Daffa Shafwan, a <em>shaf</em>-ware engineer.</h1>
     <p>
       <strong>Backend engineer</strong> at tiket.com, building pricing and booking systems that serve millions
-      of requests. I write Go and Java, and take notes on everything here.
+      of requests. I write Go and Java, and keep notes on the side.
     </p>
     <div class="cta">
-      <a class="btn primary" href="/posts/">Read posts</a>
-      <a class="btn" href="/projects/">See projects</a>
+      {showWriting && <a class="btn primary" href="/posts/">Read posts</a>}
+      <a class={showWriting ? 'btn' : 'btn primary'} href="/projects/">See projects</a>
       <a class="btn" href="/about/">About me</a>
     </div>
   </section>
@@ -38,13 +39,17 @@ const latest = (await getPosts()).slice(0, 4);
     </div>
   </section>
 
-  <section class="section">
-    <div class="section-head"><h2>writing</h2><a href="/posts/">all →</a></div>
-    <PostList posts={latest} />
-  </section>
+  {showWriting && (
+    <>
+      <section class="section">
+        <div class="section-head"><h2>writing</h2><a href="/posts/">all →</a></div>
+        <PostList posts={latest} />
+      </section>
 
-  <section class="section">
-    <div class="section-head"><h2>series</h2></div>
-    <SeriesBox />
-  </section>
+      <section class="section">
+        <div class="section-head"><h2>series</h2></div>
+        <SeriesBox />
+      </section>
+    </>
+  )}
 </Base>
