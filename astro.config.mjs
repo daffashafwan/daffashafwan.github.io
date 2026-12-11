@@ -3,7 +3,7 @@ import sitemap from '@astrojs/sitemap';
 import { showWriting, writingPathPattern } from './src/features.ts';
 
 export default defineConfig({
-  site: 'https://daffashafwan.github.io',
+  site: 'https://daffashaf.cv',
   integrations: [
     sitemap({
       filter: (page) => showWriting || !writingPathPattern.test(new URL(page).pathname),

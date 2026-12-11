@@ -1,5 +1,13 @@
-import pilpres from '../assets/projects/pilpres-twibbon.png';
-import ramadhan from '../assets/projects/ramadhan-countdown.png';
+import type { ImageMetadata } from 'astro';
+
+export interface Project {
+  title: string;
+  year: string;
+  description: string;
+  stack: string[];
+  url: string;
+  image: ImageMetadata;
+}
 
 export const site = {
   title: 'daffashafwan',
@@ -12,26 +20,8 @@ export const site = {
   ],
 };
 
-export const projects = [
-  {
-    title: 'Ramadhan Countdown',
-    year: '2024',
-    description:
-      'A countdown to Ramadan with a daily hadith and background nasheed. Built for fun while waiting for the fasting month.',
-    stack: ['HTML', 'Bootstrap', 'JavaScript'],
-    url: '/projects/ramadhan-countdown/',
-    image: ramadhan,
-  },
-  {
-    title: 'Pilpres 2024 Twibbon Generator',
-    year: '2024',
-    description:
-      'Pose with your fingers for your favourite candidate and the twibbon frame is applied automatically using hand tracking in the browser. Photos are never stored on a server.',
-    stack: ['JavaScript', 'MediaPipe Hands', 'Bootstrap'],
-    url: '/projects/pilpres-twibbon/',
-    image: pilpres,
-  },
-];
+// Add entries here. Each needs: title, year, description, stack, url, image.
+export const projects: Project[] = [];
 
 export const summary =
   'Backend engineer with 4+ years of experience building and scaling distributed systems in travel-tech. Specialized in real-time pricing and booking systems handling millions of requests, with a focus on latency, data consistency, and reliability.';

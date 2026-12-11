@@ -32,12 +32,14 @@ const latest = showWriting ? (await getPosts()).slice(0, 4) : [];
     </ul>
   </section>
 
-  <section class="section">
-    <div class="section-head"><h2>projects</h2><a href="/projects/">all →</a></div>
-    <div class="cards">
-      {projects.map((p) => <ProjectCard project={p} />)}
-    </div>
-  </section>
+  {projects.length > 0 && (
+    <section class="section">
+      <div class="section-head"><h2>projects</h2><a href="/projects/">all →</a></div>
+      <div class="cards">
+        {projects.map((p) => <ProjectCard project={p} />)}
+      </div>
+    </section>
+  )}
 
   {showWriting && (
     <>

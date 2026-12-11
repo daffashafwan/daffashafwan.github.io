@@ -8,7 +8,11 @@ import { projects } from '../../data/site';
   <p class="eyebrow">$ ls projects/</p>
   <h1 class="page-title">Projects</h1>
   <p class="lede">Experiments and small projects I have built.</p>
-  <div class="cards">
-    {projects.map((p) => <ProjectCard project={p} />)}
-  </div>
+  {projects.length === 0 ? (
+    <p class="lede">Coming soon.</p>
+  ) : (
+    <div class="cards">
+      {projects.map((p) => <ProjectCard project={p} />)}
+    </div>
+  )}
 </Base>
